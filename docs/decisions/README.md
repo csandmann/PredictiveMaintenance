@@ -16,3 +16,5 @@ Status: `proposed` (draft), `accepted` (in force), `superseded by ADR-NNNN` (rep
 * [ADR-0010: Identities and secrets](0010-no-passwords.md)
 * [ADR-0011: No integrated requirements management](0011-no-requirements-management.md)
 * [ADR-0012: Build only the public interface for scale](0012-build-only-public-interface-for-scale.md)
+* [ADR-0013: Failure notification](0013-dashboard-for-failure-notification.md)
+* [ADR-0014: Measurement storage](0014-blob-storage-for-measurements.md)
