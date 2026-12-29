@@ -13,9 +13,8 @@ Through which service do device measurements enter the cloud?
 
 ## Decision Drivers
 
-- Must be close to a real-world deployment (scale)
+- Interface must allow extensions to scale
 - Must allow authentication of clients
--  
 
 ## Considered Options
 
@@ -29,8 +28,9 @@ Chosen option: "Azure IoT Hub", because it is natively designed for IoT devices 
 
 ## More Information
 
-- [https://learn.microsoft.com/en-us/azure/iot-hub/iot-hub-compare-event-hubs]
+- <https://learn.microsoft.com/en-us/azure/iot-hub/iot-hub-compare-event-hubs>
 
 Related decisions:
 
-* [ADR-0010](0010-identities-and-secrets.md)
+* [ADR-0002](0002-Azure-as-cloud-provider.md)
+* [ADR-0010](0010-no-passwords.md)

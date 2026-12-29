@@ -13,8 +13,8 @@ Which platform automatically checks and delivers changes?
 ## Decision Drivers
 
 - The platform must be easy to set up
-- The platform should not add much overhead 
-- The platform should allow to easily integrate SAST/SBOMs/DAST/SCA/CoreReviews etc.
+- The platform should not add much overhead
+- The platform should allow to easily integrate SAST/SBOMs/DAST/SCA/code reviews etc.
 - The platform must allow to push docker images to the cloud
 
 ## Considered Options

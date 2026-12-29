@@ -13,7 +13,7 @@ On which platform do we run the pipeline?
 ## Decision Drivers
 
 - The cloud provider must have a free plan
-- The cloud provider must suitable for large-scale predictive maintenance pipeline 
+- The cloud provider must be suitable for a large-scale predictive maintenance pipeline
 - The cloud provider should be used at *company*
 - The cloud provider must provide simple configuration interfaces
 
@@ -36,7 +36,7 @@ Chosen option: "1. Microsoft Azure", because it is mentioned on *COMPANY*'s webs
 * Good, because it provides a free-tier account
 * Good, because it provides the *IoT Hub* to integrate IoT devices
 
-### Microsoft Azure
+### Amazon Web Services
 
 * Good, because it provides a free-tier account
 * Good, because it provides the *IoT Core* to integrate IoT devices
@@ -50,7 +50,7 @@ Chosen option: "1. Microsoft Azure", because it is mentioned on *COMPANY*'s webs
 
 ### Self-hosted server
 
-* Good, because it maximum flexibility
+* Good, because it offers maximum flexibility
 * Bad, because it does not provide a component to integrate IoT devices
 * Bad, because it is not mentioned on company's career/software engineering website
-* Bad, scaling is difficult and would likely not be used for large-scale rollout
+* Bad, because scaling is difficult and would likely not be used for large-scale rollout

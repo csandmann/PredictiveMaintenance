@@ -46,4 +46,4 @@ Chosen option: "1. MetroPT-3", because it is publicly available, has some simila
 
 * Good, because it allows for maximal flexibility 
 * Bad, because it comes with significantly more overhead
-* Bad, because much more assumptions need to be made
+* Bad, because many more assumptions need to be made
