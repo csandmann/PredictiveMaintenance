@@ -1,0 +1,28 @@
+@startuml c4-container
+!include <C4/C4_Container>
+
+title Containers: Predictive Maintenance (C4 level 2)
+
+Person(service, "Service department", "Maintains the compressor and plans repairs")
+Person(developer, "Developer", "Develops the software, trains the model and watches the operation")
+System_Ext(compressor, "Compressor", "Air production unit of a metro train. Simulated by replaying MetroPT-3")
+
+System_Boundary(pm, "Predictive Maintenance System") {
+  Container(iothub, "Device gateway", "Azure IoT Hub", "Authenticates devices and receives their measurements")
+  ContainerDb(storage, "Measurement storage", "Azure Blob Storage", "Stores the raw measurements")
+  Container(classifier, "Classifier", "Python, Azure Container Apps job", "Runs every X hours. Contains the trained model")
+  ContainerDb(logs, "Log", "Azure Monitor Logs", "Stores results and errors of all classifier runs")
+  Container(dashboard, "Dashboard", "Azure Monitor dashboards with Grafana", "Shows warnings and the health of the system")
+}
+
+Rel_R(compressor, iothub, "Sends sensor measurements", "MQTT, device key")
+Rel_D(iothub, storage, "Routes measurements to")
+Rel_U(classifier, storage, "Reads recent measurements from", "Managed identity")
+Rel_R(classifier, logs, "Writes results to")
+Rel_U(dashboard, logs, "Queries")
+Rel_D(service, dashboard, "Checks for warnings")
+Rel_U(developer, classifier, "Delivers new versions of code and model")
+Rel_U(developer, dashboard, "Checks the health of the system")
+
+SHOW_LEGEND()
+@enduml

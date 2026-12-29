@@ -1,0 +1,18 @@
+@startuml c4-context
+!include <C4/C4_Context>
+
+title System context: Predictive Maintenance (C4 level 1)
+
+Person(technician, "Service department", "Maintains the compressor and plans repairs")
+Person(developer, "Developer", "Develops the software, trains the model and watches the operation")
+
+System(pm, "Predictive Maintenance System", "Collects measurements, detects anomalies on a schedule and warns before a failure")
+
+System_Ext(compressor, "Compressor", "Air production unit of a metro train. Simulated by replaying MetroPT-3")
+
+Rel_R(compressor, pm, "Sends sensor measurements")
+Rel_D(technician, pm, "Checks the dashboard for warnings")
+Rel_U(developer, pm, "Delivers new versions of code and model, checks its health")
+
+SHOW_LEGEND()
+@enduml
