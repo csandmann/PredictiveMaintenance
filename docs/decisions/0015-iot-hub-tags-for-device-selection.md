@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 decision-makers: csandmann
 date: 2027-01-02
 depends-on: [0006-IoT-hub-for-data-ingestion.md]

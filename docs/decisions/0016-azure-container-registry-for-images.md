@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 decision-makers: csandmann
 date: 2027-01-02
 depends-on: [0003-Github-actions-as-ci-cd-platform.md, 0008-azure-container-apps-runtime-environment.md, 0010-no-passwords.md]
