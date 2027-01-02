@@ -1,5 +1,6 @@
-// One-time setup, deployed by hand: allows GitHub Actions to deploy into this
-// resource group without a stored password (ADR-0010).
+// Setup that is deployed by hand: allows GitHub Actions to deploy into this
+// resource group without a stored password (ADR-0010). GitHub Actions cannot
+// change its own permissions, so changes to this file must be deployed by hand too.
 
 @description('Region of the identity')
 param location string = resourceGroup().location
@@ -38,6 +39,46 @@ resource githubContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' 
     principalType: 'ServicePrincipal'
   }
 }
+
+// Permission: assign roles, but only the ones the pipeline needs. Without this
+// limit, GitHub Actions could make itself the owner of the resource group.
+var roleAdministratorId = 'f58310d9-a9f6-439a-9e8d-f62e7b41a168'
+var assignableRoleIds = join([
+  'ba92f5b4-2d11-453d-a403-e96b0029c9fe' // Storage Blob Data Contributor: IoT Hub writes measurements
+  '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1' // Storage Blob Data Reader: classifier reads measurements
+  'b447c946-2db7-41ec-983d-d8bf3b1c77e3' // IoT Hub Data Reader: classifier reads the device tags
+  '7f951dda-4ed3-4680-a7ca-43fe172d538d' // AcrPull: classifier job pulls its image
+], ', ')
+var onlyAssignableRoles = '((!(ActionMatches{\'Microsoft.Authorization/roleAssignments/write\'})) OR (@Request[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {${assignableRoleIds}})) AND ((!(ActionMatches{\'Microsoft.Authorization/roleAssignments/delete\'})) OR (@Resource[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {${assignableRoleIds}}))'
+
+resource githubRoleAdministrator 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(resourceGroup().id, githubIdentity.id, roleAdministratorId)
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleAdministratorId)
+    principalId: githubIdentity.properties.principalId
+    principalType: 'ServicePrincipal'
+    condition: onlyAssignableRoles
+    conditionVersion: '2.0'
+  }
+}
+
+// Permissions of the developer (whoever deploys this file). Even the owner of a
+// subscription has no access to the data itself without these roles.
+var developerRoleIds = [
+  '4fc6c259-987e-4a07-842e-c321cc9d413f' // IoT Hub Data Contributor: register devices and set their tags
+  '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1' // Storage Blob Data Reader: look at the measurements
+]
+
+resource developerRoles 'Microsoft.Authorization/roleAssignments@2022-04-01' = [
+  for roleId in developerRoleIds: {
+    name: guid(resourceGroup().id, deployer().objectId, roleId)
+    properties: {
+      roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roleId)
+      principalId: deployer().objectId
+      principalType: 'User'
+    }
+  }
+]
 
 // Values for the GitHub secrets
 output AZURE_CLIENT_ID string = githubIdentity.properties.clientId
