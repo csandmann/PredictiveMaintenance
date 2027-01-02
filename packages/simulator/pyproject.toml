@@ -1,0 +1,16 @@
+[project]
+name = "simulator"
+version = "0.1.0"
+description = "Replays the MetroPT-3 dataset as if it came from a real compressor"
+requires-python = ">=3.13"
+dependencies = [
+    "azure-iot-device>=2.14",
+    "python-dotenv>=1.2",
+]
+
+[project.scripts]
+simulator = "simulator.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
