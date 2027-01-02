@@ -73,7 +73,7 @@ az iot hub device-identity create --hub-name <hub> --device-id compressor-02 --a
 Set its tags. They tell the classifier the device model and that predictive maintenance is enabled ([ADR-0015](docs/decisions/0015-iot-hub-tags-for-device-selection.md)). The same file fits every device of this model:
 
 ```shell
-az iot hub device-twin update --hub-name <hub> --device-id compressor-02 --auth-type login --tags infra/devices/compressor-01.tags.json --query tags
+az iot hub device-twin update --hub-name <hub> --device-id compressor-02 --auth-type login --tags infra/devices/metro-compressor.tags.json --query tags
 ```
 
 Print its connection string, which the simulator needs:
