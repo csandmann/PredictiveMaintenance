@@ -10,7 +10,7 @@ System_Ext(compressor, "Compressor", "Air production unit of a metro train. Simu
 System_Boundary(pm, "Predictive Maintenance System") {
   Container(iothub, "Device gateway", "Azure IoT Hub", "Authenticates devices, receives their measurements and knows which devices to monitor")
   ContainerDb(storage, "Measurement storage", "Azure Blob Storage", "Stores the raw measurements")
-  Container(classifier, "Classifier", "Python, Azure Container Apps job", "Runs every X hours. Contains the trained model")
+  Container(classifier, "Classifier", "Python, Azure Container Apps job", "Runs on a schedule. Contains the trained model")
   ContainerDb(logs, "Log", "Azure Monitor Logs", "Stores results and errors of all classifier runs")
   Container(dashboard, "Dashboard", "Azure Monitor dashboards with Grafana", "Shows warnings and the health of the system")
 }

@@ -31,4 +31,4 @@ Related decisions:
 
 * [ADR-0006](0006-IoT-hub-for-data-ingestion.md)
 * [ADR-0008](0008-azure-container-apps-runtime-environment.md)
-* [ADR-0009](0009-deliver-models-in-container-to-blob-storage.md)
+* [ADR-0009](0009-bake-model-from-git-into-container.md)
