@@ -15,7 +15,6 @@ Which Azure service runs the container with the classifier?
 
 - Workflow must be close to development environment
 - Not much overhead in setup / maintenance
-- Workflow should support model-drift monitoring.
 
 ## Considered Options
 
@@ -26,7 +25,7 @@ Which Azure service runs the container with the classifier?
 
 ## Decision Outcome
 
-Chosen option: "1. Azure Container Apps (scheduled job)", because it allows to mirror the development pipeline directly. Deployment as an azure function seems to be more complicated. However, model-drift needs to be implemented separately.
+Chosen option: "1. Azure Container Apps (scheduled job)", because it allows to mirror the development pipeline directly. Deployment as an azure function seems to be more complicated.
 
 ## Pros and Cons of the Options
 
@@ -52,7 +51,6 @@ Calls a python function every X hours.
 
 ### Azure Machine Learning endpoint
 
-- Good, because it allows to monitor model-drift
 - Good, because it is tailored for exactly this kind of scenario
 - Bad, because it requires a lot of configuration in azure (pipelines, models, etc)
 - Bad, because it is not easy to replicate the same behavior on a developer's machine
