@@ -1,5 +1,6 @@
 import json
 from datetime import UTC, datetime
+from importlib.metadata import version
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
@@ -79,11 +80,12 @@ def test_job_fails_visibly(capsys):
     assert json.loads(capsys.readouterr().out)["message"] == "no access"
 
 
-def test_every_result_contains_the_version(capsys, monkeypatch):
-    monkeypatch.setenv("CLASSIFIER_VERSION", "abc123")
+def test_every_result_contains_version_and_commit(capsys, monkeypatch):
+    monkeypatch.setenv("GIT_COMMIT", "abc123")
     report("result", anomaly=None)
     assert json.loads(capsys.readouterr().out) == {
         "event": "result",
-        "version": "abc123",
+        "classifierVersion": version("classifier"),
+        "commit": "abc123",
         "anomaly": None,
     }

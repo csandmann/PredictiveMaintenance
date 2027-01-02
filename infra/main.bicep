@@ -266,7 +266,7 @@ resource classifier 'Microsoft.App/jobs@2024-03-01' = if (!empty(classifierImage
             }
             {
               // Written into every result, see reporter.py
-              name: 'CLASSIFIER_VERSION'
+              name: 'GIT_COMMIT'
               value: classifierImageTag
             }
             {

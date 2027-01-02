@@ -2,11 +2,16 @@
 
 import json
 import os
+from importlib.metadata import version
 from typing import Any
 
 
 def report(event: str, **values: Any) -> None:
     """Write to standard output, which Azure forwards to the log."""
-    # The Git commit of the image, so that every result can be traced to code and model
-    version = os.environ.get("CLASSIFIER_VERSION", "local")
-    print(json.dumps({"event": event, "version": version} | values), flush=True)
+    versions = {
+        # Raised by hand when the results of the classifier change
+        "classifierVersion": version("classifier"),
+        # Identifies code, model and libraries of the image exactly
+        "commit": os.environ.get("GIT_COMMIT", "local"),
+    }
+    print(json.dumps({"event": event} | versions | values), flush=True)

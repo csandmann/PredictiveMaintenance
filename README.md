@@ -119,7 +119,7 @@ Latest results of all devices:
 ContainerAppConsoleLogs
 | extend entry = parse_json(Log)
 | where entry.event == "result"
-| project TimeGenerated, device = tostring(entry.deviceId), measurements = tolong(entry.measurements), anomaly = tostring(entry.anomaly), version = tostring(entry.version)
+| project TimeGenerated, device = tostring(entry.deviceId), measurements = tolong(entry.measurements), anomaly = tostring(entry.anomaly), classifierVersion = tostring(entry.classifierVersion), commit = tostring(entry.commit)
 | order by TimeGenerated desc
 ```
 
@@ -129,8 +129,8 @@ Errors:
 ContainerAppConsoleLogs
 | extend entry = parse_json(Log)
 | where entry.event == "error"
-| project TimeGenerated, type = tostring(entry.type), message = tostring(entry.message), version = tostring(entry.version)
+| project TimeGenerated, type = tostring(entry.type), message = tostring(entry.message), classifierVersion = tostring(entry.classifierVersion), commit = tostring(entry.commit)
 | order by TimeGenerated desc
 ```
 
-`version` is the Git commit of the classifier which wrote the entry. An empty `anomaly` means that there is no verdict.
+`classifierVersion` is the version of the package `classifier`. Whenever a change affects the results, raise it with `uv version --package classifier --bump minor`. `commit` is the Git commit of the image and identifies code, model and libraries exactly. An empty `anomaly` means that there is no verdict.
