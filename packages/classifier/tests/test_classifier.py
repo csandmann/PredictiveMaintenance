@@ -7,6 +7,7 @@ import pytest
 
 from classifier import job
 from classifier.reader import read_measurements
+from classifier.reporter import report
 from classifier.selector import select_devices
 
 SINCE = datetime(2027, 1, 2, 10, 0, tzinfo=UTC)
@@ -76,3 +77,13 @@ def test_job_fails_visibly(capsys):
             job.main()
     assert exit_info.value.code == 1
     assert json.loads(capsys.readouterr().out)["message"] == "no access"
+
+
+def test_every_result_contains_the_version(capsys, monkeypatch):
+    monkeypatch.setenv("CLASSIFIER_VERSION", "abc123")
+    report("result", anomaly=None)
+    assert json.loads(capsys.readouterr().out) == {
+        "event": "result",
+        "version": "abc123",
+        "anomaly": None,
+    }

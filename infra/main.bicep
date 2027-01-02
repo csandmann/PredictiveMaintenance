@@ -265,6 +265,11 @@ resource classifier 'Microsoft.App/jobs@2024-03-01' = if (!empty(classifierImage
               value: classifierIdentity.properties.clientId
             }
             {
+              // Written into every result, see reporter.py
+              name: 'CLASSIFIER_VERSION'
+              value: classifierImageTag
+            }
+            {
               name: 'IOT_HUB_HOSTNAME'
               value: iotHub.properties.hostName
             }
