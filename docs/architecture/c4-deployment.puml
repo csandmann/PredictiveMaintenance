@@ -1,0 +1,42 @@
+@startuml c4-deployment
+!include <C4/C4_Deployment>
+
+title Deployment: Predictive Maintenance
+
+Deployment_Node(pc, "Developer PC", "Windows, Python") {
+  Container(training, "Training", "Python", "Trains the model with MetroPT-3")
+  Container(simulator, "Compressor simulator", "Python", "Replays MetroPT-3")
+}
+
+Deployment_Node(github, "GitHub") {
+  Container(repo, "Repository", "Git", "Code, Bicep files, trained model (Git LFS)")
+  Container(actions, "Workflow", "GitHub Actions", "Tests the code, builds the image and deploys")
+}
+
+Deployment_Node(rg, "Resource group", "Microsoft Azure, created with Bicep") {
+  Deployment_Node(account, "Storage account", "Azure Blob Storage") {
+    ContainerDb(storage, "Measurement storage", "Blob container", "Raw measurements as JSON files")
+  }
+  ContainerDb(registry, "Image registry", "Azure Container Registry", "Images with code and model")
+  Deployment_Node(env, "Container Apps environment", "Azure Container Apps") {
+    Container(classifier, "Classifier", "Scheduled job, Docker image", "Runs on a schedule")
+  }
+  Container(iothub, "Device gateway", "Azure IoT Hub", "Receives measurements")
+  Deployment_Node(monitor, "Azure Monitor") {
+    ContainerDb(logs, "Log", "Log Analytics workspace", "Results and errors")
+    Container(dashboard, "Dashboard", "Grafana", "Shows warnings")
+  }
+}
+
+Rel_L(pc, repo, "1. Pushes code and model", "Git, Git LFS")
+Rel_D(repo, actions, "2. Triggers")
+Rel_D(actions, registry, "3. Pushes image", "OpenID Connect")
+Rel_D(actions, rg, "4. Deploys all resources with Bicep", "OpenID Connect")
+Rel_U(classifier, registry, "5. Pulls image", "Managed identity")
+Rel_D(simulator, iothub, "Sends measurements", "MQTT, device key")
+
+Lay_D(storage, iothub)
+Lay_D(classifier, logs)
+
+SHOW_LEGEND()
+@enduml
