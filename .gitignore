@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Daten
+data/
+.env
+
+# IDE, ruff
+.idea/
+.ruff_cache/
