@@ -27,10 +27,110 @@ The diagrams are written in [PlantUML](https://plantuml.com/). Edit the `.puml` 
 
 [`docs/decisions/`](docs/decisions/README.md) explains why the system is built this way. Each file records one decision with its alternatives, in the [MADR](https://adr.github.io/madr/) format.
 
+### Open points
+
+[`docs/open-points.md`](docs/open-points.md) lists what is still missing and what is left out on purpose.
+
 ## Development
 
-The project uses [uv](https://docs.astral.sh/uv/). Run the tests with:
+The project uses [uv](https://docs.astral.sh/uv/). The code is split into three packages:
+
+| Package | Content |
+| --- | --- |
+| [`classifier`](packages/classifier) | Detects anomalies in measurements, without any knowledge of Azure. Also contains the [development code](packages/classifier/development), e.g. for training |
+| [`classifier-job`](packages/classifier-job) | Runs the classifier in Azure: selects the devices, reads their measurements and logs the results |
+| [`simulator`](packages/simulator) | Replays the dataset as if it came from a real compressor |
+
+Run the tests with:
 
 ```shell
 uv run pytest
 ```
+
+## Usage
+
+The commands below need the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) with the IoT extension:
+
+```shell
+az login
+az extension add --name azure-iot
+```
+
+Get the name of the IoT Hub and use it in place of `<hub>`:
+
+```shell
+az iot hub list --resource-group rg-predictive-maintenance --query "[0].name" --output tsv
+```
+
+### Add a device
+
+Register the device, for example `compressor-02`:
+
+```shell
+az iot hub device-identity create --hub-name <hub> --device-id compressor-02 --auth-type login --output none
+```
+
+Set its tags. They tell the classifier the device model and that predictive maintenance is enabled ([ADR-0015](docs/decisions/0015-iot-hub-tags-for-device-selection.md)). The same file fits every device of this model:
+
+```shell
+az iot hub device-twin update --hub-name <hub> --device-id compressor-02 --auth-type login --tags infra/devices/compressor-01.tags.json --query tags
+```
+
+Print its connection string, which the simulator needs:
+
+```shell
+az iot hub device-identity connection-string show --hub-name <hub> --device-id compressor-02 --auth-type login --output tsv
+```
+
+The connection string contains the secret key of the device. Never commit it.
+
+### Run the simulator
+
+1. Download the [MetroPT-3 dataset](https://archive.ics.uci.edu/dataset/791/metropt+3+dataset) and unzip it.
+2. Create a file `.env` in the root of the repository. Git ignores it.
+
+   ```text
+   DEVICE_CONNECTION_STRING=<connection string of the device>
+   ```
+
+3. Send ten measurements, one every ten seconds:
+
+   ```shell
+   uv run simulator "<path to the CSV file>"
+   ```
+
+`--start` selects the first time in the dataset, `--count` the number of messages and `--interval` the seconds between them. The free IoT Hub accepts 8,000 messages per day, shared by all devices.
+
+To simulate a second device at the same time, open another terminal and set `DEVICE_CONNECTION_STRING` there as an environment variable. It takes precedence over `.env`.
+
+### Query the log
+
+The classifier runs every hour and looks at the last two hours. To start it right away, wait two minutes after the simulator and run:
+
+```shell
+az containerapp job start --name job-classifier --resource-group rg-predictive-maintenance
+```
+
+In the [Azure portal](https://portal.azure.com), open `log-predictive-maintenance`, then **Logs**, and switch to **KQL mode**. New entries can take a few minutes to appear.
+
+Latest results of all devices:
+
+```kusto
+ContainerAppConsoleLogs
+| extend entry = parse_json(Log)
+| where entry.event == "result"
+| project TimeGenerated, device = tostring(entry.deviceId), measurements = tolong(entry.measurements), anomaly = tostring(entry.anomaly), version = tostring(entry.version)
+| order by TimeGenerated desc
+```
+
+Errors:
+
+```kusto
+ContainerAppConsoleLogs
+| extend entry = parse_json(Log)
+| where entry.event == "error"
+| project TimeGenerated, type = tostring(entry.type), message = tostring(entry.message), version = tostring(entry.version)
+| order by TimeGenerated desc
+```
+
+`version` is the Git commit of the classifier which wrote the entry. An empty `anomaly` means that there is no verdict.

@@ -7,9 +7,10 @@ from datetime import UTC, datetime, timedelta
 from azure.identity import DefaultAzureCredential
 from azure.storage.blob import ContainerClient
 
-from classifier.reader import read_measurements
-from classifier.reporter import report
-from classifier.selector import select_devices
+from classifier import detect_anomaly
+from classifier_job.reader import read_measurements
+from classifier_job.reporter import report
+from classifier_job.selector import select_devices
 
 
 def main() -> None:
@@ -35,12 +36,11 @@ def run() -> None:
 
     for device_id in device_ids:
         device_measurements = measurements.get(device_id, [])
-        # Placeholder: features and anomaly detection follow with the trained model
         report(
             "result",
             deviceId=device_id,
             measurements=len(device_measurements),
             lastMeasurement=device_measurements[-1]["timestamp"] if device_measurements else None,
-            anomaly=None,
+            anomaly=detect_anomaly(device_measurements),
         )
     report("finished", devices=len(device_ids))

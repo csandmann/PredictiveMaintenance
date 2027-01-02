@@ -10,6 +10,7 @@ resolution-markers = [
 [manifest]
 members = [
     "classifier",
+    "classifier-job",
     "predictive-maintenance",
     "simulator",
 ]
@@ -278,9 +279,15 @@ wheels = [
 name = "classifier"
 version = "0.1.0"
 source = { editable = "packages/classifier" }
+
+[[package]]
+name = "classifier-job"
+version = "0.1.0"
+source = { editable = "packages/classifier-job" }
 dependencies = [
     { name = "azure-identity" },
     { name = "azure-storage-blob" },
+    { name = "classifier" },
     { name = "requests" },
 ]
 
@@ -288,6 +295,7 @@ dependencies = [
 requires-dist = [
     { name = "azure-identity", specifier = ">=1.27" },
     { name = "azure-storage-blob", specifier = ">=12.31" },
+    { name = "classifier", editable = "packages/classifier" },
     { name = "requests", specifier = ">=2.34" },
 ]
 
@@ -472,6 +480,7 @@ source = { virtual = "." }
 [package.dev-dependencies]
 dev = [
     { name = "classifier" },
+    { name = "classifier-job" },
     { name = "pytest" },
     { name = "simulator" },
 ]
@@ -481,6 +490,7 @@ dev = [
 [package.metadata.requires-dev]
 dev = [
     { name = "classifier", editable = "packages/classifier" },
+    { name = "classifier-job", editable = "packages/classifier-job" },
     { name = "pytest", specifier = ">=8" },
     { name = "simulator", editable = "packages/simulator" },
 ]

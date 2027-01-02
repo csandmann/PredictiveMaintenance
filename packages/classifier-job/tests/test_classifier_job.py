@@ -5,10 +5,10 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from classifier import job
-from classifier.reader import read_measurements
-from classifier.reporter import report
-from classifier.selector import select_devices
+from classifier_job import job
+from classifier_job.reader import read_measurements
+from classifier_job.reporter import report
+from classifier_job.selector import select_devices
 
 SINCE = datetime(2027, 1, 2, 10, 0, tzinfo=UTC)
 
@@ -66,7 +66,7 @@ def test_selector_reads_all_pages():
         MagicMock(headers={"x-ms-continuation": "next"}, json=lambda: [{"deviceId": "a"}]),
         MagicMock(headers={}, json=lambda: [{"deviceId": "b"}]),
     ]
-    with patch("classifier.selector.requests.post", side_effect=pages) as post:
+    with patch("classifier_job.selector.requests.post", side_effect=pages) as post:
         assert select_devices("hub", "metro-compressor", MagicMock()) == ["a", "b"]
     assert "tags.deviceModel = 'metro-compressor'" in post.call_args.kwargs["json"]["query"]
 

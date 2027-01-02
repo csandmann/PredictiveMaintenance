@@ -7,20 +7,24 @@ ContainerDb(iothub, "Device gateway", "Azure IoT Hub", "Knows all devices, their
 ContainerDb(storage, "Measurement storage", "Azure Blob Storage", "Stores the raw measurements as JSON files")
 ContainerDb(logs, "Log", "Azure Monitor Logs", "Stores results and errors of all classifier runs")
 
-Container_Boundary(classifier, "Classifier") {
-  Component(job, "Job", "Python", "Entry point. Runs steps 2 to 5 for every selected device and stops")
-  Component(selector, "Device selector", "Python, Azure SDK", "Returns the ids of all enabled devices of one device model")
-  Component(reader, "Measurement reader", "Python, Azure SDK", "Loads the measurements of one device for the last hours")
-  Component(features, "Feature extraction", "Python", "Computes features")
-  Component(detector, "Anomaly detector", "Python", "Applies the trained model to the features")
-  Component(reporter, "Result reporter", "Python logging", "Writes to log")
+Container_Boundary(container, "Classifier") {
+  Boundary(job_package, "classifier-job", "Python package") {
+    Component(job, "Job", "Python", "Entry point. Runs steps 3 and 4 for every selected device and stops")
+    Component(selector, "Device selector", "Python, IoT Hub REST API", "Returns the ids of all enabled devices of one device model")
+    Component(reader, "Measurement reader", "Python, Azure SDK", "Loads the measurements of all devices for the last hours")
+    Component(reporter, "Result reporter", "Python", "Writes to log")
+  }
+  Boundary(classifier_package, "classifier", "Python package without Azure") {
+    Component(detector, "Anomaly detector", "Python", "Applies the trained model to the features")
+    Component(features, "Feature extraction", "Python", "Computes features")
+  }
 }
 
 Rel_D(job, selector, "1. Gets device ids from")
 Rel_D(job, reader, "2. Loads measurements with")
-Rel_D(job, features, "3. Computes features with")
-Rel_D(job, detector, "4. Detects anomalies with")
-Rel_D(job, reporter, "5. Reports the result with")
+Rel_D(job, detector, "3. Detects anomalies with")
+Rel_D(job, reporter, "4. Reports the result with")
+Rel_D(detector, features, "Computes features with")
 
 Rel_D(selector, iothub, "Queries devices from", "Managed identity")
 Rel_D(reader, storage, "Reads JSON files from", "Managed identity")

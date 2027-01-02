@@ -48,7 +48,7 @@ jobs:
         run: |
           registry=$(az deployment group show --name main --resource-group "$RESOURCE_GROUP" --query properties.outputs.registryName.value --output tsv)
           image="$registry.azurecr.io/classifier:$GITHUB_SHA"
-          docker build --file packages/classifier/Dockerfile --tag "$image" .
+          docker build --file packages/classifier-job/Dockerfile --tag "$image" .
           az acr login --name "$registry"
           docker push "$image"
       - name: Deploy classifier

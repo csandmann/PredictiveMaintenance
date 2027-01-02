@@ -1,0 +1,21 @@
+[project]
+name = "classifier-job"
+version = "0.1.0"
+description = "Azure job that runs the classifier for all devices"
+requires-python = ">=3.13"
+dependencies = [
+    "azure-identity>=1.27",
+    "azure-storage-blob>=12.31",
+    "classifier",
+    "requests>=2.34",
+]
+
+[project.scripts]
+classifier-job = "classifier_job.job:main"
+
+[tool.uv.sources]
+classifier = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
