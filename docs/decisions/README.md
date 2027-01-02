@@ -18,3 +18,4 @@ Status: `proposed` (draft), `accepted` (in force), `superseded by ADR-NNNN` (rep
 * [ADR-0012: Build only the public interface for scale](0012-build-only-public-interface-for-scale.md)
 * [ADR-0013: Failure notification](0013-dashboard-for-failure-notification.md)
 * [ADR-0014: Measurement storage](0014-blob-storage-for-measurements.md)
+* [ADR-0015: Device selection](0015-iot-hub-tags-for-device-selection.md)
