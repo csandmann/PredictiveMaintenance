@@ -17,6 +17,7 @@ What is still missing in this proof of concept. Remove a point when it is done.
 
 ## Operation
 
+- **Detect silent devices**: if a device stops sending, the classifier only logs `"measurements": 0` and nobody is warned.
 - **End of the Azure trial**: Azure switches off all resources after 30 days. Take screenshots of the running system before.
 
 ## Left out on purpose
