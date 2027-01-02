@@ -1,7 +1,7 @@
 [project]
-name = "classifier"
+name = "metro-compressor-classifier"
 version = "0.1.0"
-description = "Detects anomalies in the measurements of a compressor, independent of Azure"
+description = "Detects anomalies in the measurements of a metro compressor, independent of Azure"
 requires-python = ">=3.13"
 dependencies = []
 

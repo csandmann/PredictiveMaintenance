@@ -80,12 +80,13 @@ def test_job_fails_visibly(capsys):
     assert json.loads(capsys.readouterr().out)["message"] == "no access"
 
 
-def test_every_result_contains_version_and_commit(capsys, monkeypatch):
+def test_every_result_contains_its_origin(capsys, monkeypatch):
     monkeypatch.setenv("GIT_COMMIT", "abc123")
     report("result", anomaly=None)
     assert json.loads(capsys.readouterr().out) == {
         "event": "result",
-        "classifierVersion": version("classifier"),
+        "classifier": "metro-compressor-classifier",
+        "classifierVersion": version("metro-compressor-classifier"),
         "commit": "abc123",
         "anomaly": None,
     }

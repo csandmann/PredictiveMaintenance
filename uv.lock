@@ -9,8 +9,8 @@ resolution-markers = [
 
 [manifest]
 members = [
-    "classifier",
     "classifier-job",
+    "metro-compressor-classifier",
     "predictive-maintenance",
     "simulator",
 ]
@@ -276,18 +276,13 @@ wheels = [
 ]
 
 [[package]]
-name = "classifier"
-version = "0.1.0"
-source = { editable = "packages/classifier" }
-
-[[package]]
 name = "classifier-job"
 version = "0.1.0"
 source = { editable = "packages/classifier-job" }
 dependencies = [
     { name = "azure-identity" },
     { name = "azure-storage-blob" },
-    { name = "classifier" },
+    { name = "metro-compressor-classifier" },
     { name = "requests" },
 ]
 
@@ -295,7 +290,7 @@ dependencies = [
 requires-dist = [
     { name = "azure-identity", specifier = ">=1.27" },
     { name = "azure-storage-blob", specifier = ">=12.31" },
-    { name = "classifier", editable = "packages/classifier" },
+    { name = "metro-compressor-classifier", editable = "packages/metro-compressor-classifier" },
     { name = "requests", specifier = ">=2.34" },
 ]
 
@@ -423,6 +418,11 @@ wheels = [
 ]
 
 [[package]]
+name = "metro-compressor-classifier"
+version = "0.1.0"
+source = { editable = "packages/metro-compressor-classifier" }
+
+[[package]]
 name = "msal"
 version = "1.40.0"
 source = { registry = "https://pypi.org/simple" }
@@ -479,8 +479,8 @@ source = { virtual = "." }
 
 [package.dev-dependencies]
 dev = [
-    { name = "classifier" },
     { name = "classifier-job" },
+    { name = "metro-compressor-classifier" },
     { name = "pytest" },
     { name = "simulator" },
 ]
@@ -489,8 +489,8 @@ dev = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "classifier", editable = "packages/classifier" },
     { name = "classifier-job", editable = "packages/classifier-job" },
+    { name = "metro-compressor-classifier", editable = "packages/metro-compressor-classifier" },
     { name = "pytest", specifier = ">=8" },
     { name = "simulator", editable = "packages/simulator" },
 ]

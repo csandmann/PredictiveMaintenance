@@ -14,7 +14,7 @@ Container_Boundary(container, "Classifier") {
     Component(reader, "Measurement reader", "Python, Azure SDK", "Loads the measurements of all devices for the last hours")
     Component(reporter, "Result reporter", "Python", "Writes to log")
   }
-  Boundary(classifier_package, "classifier", "Python package without Azure") {
+  Boundary(classifier_package, "metro-compressor-classifier", "Python package without Azure") {
     Component(detector, "Anomaly detector", "Python", "Applies the trained model to the features")
     Component(features, "Feature extraction", "Python", "Computes features")
   }

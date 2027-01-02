@@ -17,6 +17,7 @@ What is still missing in this proof of concept. Remove a point when it is done.
 
 ## Operation
 
+- **Several device models**: there is only one classifier, for `metro-compressor`. Another device model needs its own classifier and its own scheduled job.
 - **Detect silent devices**: if a device stops sending, the classifier only logs `"measurements": 0` and nobody is warned.
 - **End of the Azure trial**: Azure switches off all resources after 30 days. Take screenshots of the running system before.
 

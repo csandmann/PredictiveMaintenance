@@ -1,4 +1,4 @@
-from classifier import detect_anomaly
+from metro_compressor_classifier import detect_anomaly
 
 
 def test_result_is_unknown_without_a_model():

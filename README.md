@@ -37,8 +37,8 @@ The project uses [uv](https://docs.astral.sh/uv/). The code is split into three 
 
 | Package | Content |
 | --- | --- |
-| [`classifier`](packages/classifier) | Detects anomalies in measurements, without any knowledge of Azure. Also contains the [development code](packages/classifier/development), e.g. for training |
-| [`classifier-job`](packages/classifier-job) | Runs the classifier in Azure: selects the devices, reads their measurements and logs the results |
+| [`metro-compressor-classifier`](packages/metro-compressor-classifier) | Detects anomalies in the measurements of metro compressors, without any knowledge of Azure. Also contains the [development code](packages/metro-compressor-classifier/development), e.g. for training |
+| [`classifier-job`](packages/classifier-job) | Runs the classifier in Azure, independent of the device model: selects the devices, reads their measurements and logs the results |
 | [`simulator`](packages/simulator) | Replays the dataset as if it came from a real compressor |
 
 Run the tests with:
@@ -119,7 +119,7 @@ Latest results of all devices:
 ContainerAppConsoleLogs
 | extend entry = parse_json(Log)
 | where entry.event == "result"
-| project TimeGenerated, device = tostring(entry.deviceId), measurements = tolong(entry.measurements), anomaly = tostring(entry.anomaly), classifierVersion = tostring(entry.classifierVersion), commit = tostring(entry.commit)
+| project TimeGenerated, device = tostring(entry.deviceId), measurements = tolong(entry.measurements), anomaly = tostring(entry.anomaly), classifier = tostring(entry.classifier), classifierVersion = tostring(entry.classifierVersion), commit = tostring(entry.commit)
 | order by TimeGenerated desc
 ```
 
@@ -129,8 +129,8 @@ Errors:
 ContainerAppConsoleLogs
 | extend entry = parse_json(Log)
 | where entry.event == "error"
-| project TimeGenerated, type = tostring(entry.type), message = tostring(entry.message), classifierVersion = tostring(entry.classifierVersion), commit = tostring(entry.commit)
+| project TimeGenerated, type = tostring(entry.type), message = tostring(entry.message), classifier = tostring(entry.classifier), classifierVersion = tostring(entry.classifierVersion), commit = tostring(entry.commit)
 | order by TimeGenerated desc
 ```
 
-`classifierVersion` is the version of the package `classifier`. Whenever a change affects the results, raise it with `uv version --package classifier --bump minor`. `commit` is the Git commit of the image and identifies code, model and libraries exactly. An empty `anomaly` means that there is no verdict.
+`classifier` is the package which evaluated the measurements, and `classifierVersion` is its version. Whenever a change affects the results, raise it with `uv version --package metro-compressor-classifier --bump minor`. `commit` is the Git commit of the image and identifies code, model and libraries exactly. An empty `anomaly` means that there is no verdict.

@@ -7,10 +7,10 @@ from datetime import UTC, datetime, timedelta
 from azure.identity import DefaultAzureCredential
 from azure.storage.blob import ContainerClient
 
-from classifier import detect_anomaly
 from classifier_job.reader import read_measurements
 from classifier_job.reporter import report
 from classifier_job.selector import select_devices
+from metro_compressor_classifier import detect_anomaly
 
 
 def main() -> None:
