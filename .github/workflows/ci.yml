@@ -27,6 +27,8 @@ jobs:
       contents: read
       id-token: write
     concurrency: deploy
+    env:
+      RESOURCE_GROUP: rg-predictive-maintenance
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Log in to Azure
@@ -38,6 +40,22 @@ jobs:
       - name: Deploy Azure resources
         run: >
           az deployment group create
-          --resource-group rg-predictive-maintenance
+          --name main
+          --resource-group "$RESOURCE_GROUP"
           --template-file infra/main.bicep
+          --output table
+      - name: Build and push classifier image
+        run: |
+          registry=$(az deployment group show --name main --resource-group "$RESOURCE_GROUP" --query properties.outputs.registryName.value --output tsv)
+          image="$registry.azurecr.io/classifier:$GITHUB_SHA"
+          docker build --file packages/classifier/Dockerfile --tag "$image" .
+          az acr login --name "$registry"
+          docker push "$image"
+      - name: Deploy classifier
+        run: >
+          az deployment group create
+          --name classifier
+          --resource-group "$RESOURCE_GROUP"
+          --template-file infra/main.bicep
+          --parameters classifierImageTag="$GITHUB_SHA"
           --output table

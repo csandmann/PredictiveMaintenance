@@ -1,0 +1,7 @@
+# Only these files are sent to the image build. In particular not .env
+*
+!pyproject.toml
+!uv.lock
+!packages
+**/__pycache__
+**/tests
