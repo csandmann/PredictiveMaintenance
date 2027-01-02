@@ -6,17 +6,14 @@ requires-python = ">=3.13"
 dependencies = []
 
 [dependency-groups]
-dev = ["pytest>=8", "simulator"]
+dev = ["pytest>=8", "classifier", "simulator"]
 
 [tool.uv.workspace]
 members = ["packages/*"]
 
 [tool.uv.sources]
+classifier = { workspace = true }
 simulator = { workspace = true }
 
-[build-system]
-requires = ["uv_build>=0.14.0,<0.15.0"]
-build-backend = "uv_build"
-
 [tool.pytest.ini_options]
-testpaths = ["tests", "packages"]
+testpaths = ["packages"]

@@ -1,0 +1,17 @@
+[project]
+name = "classifier"
+version = "0.1.0"
+description = "Scheduled job that checks the measurements of all devices for anomalies"
+requires-python = ">=3.13"
+dependencies = [
+    "azure-identity>=1.27",
+    "azure-storage-blob>=12.31",
+    "requests>=2.34",
+]
+
+[project.scripts]
+classifier = "classifier.job:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
