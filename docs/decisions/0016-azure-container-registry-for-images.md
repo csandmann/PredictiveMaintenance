@@ -14,7 +14,7 @@ Where do we store the container images which GitHub Actions builds and Azure Con
 ## Decision Drivers
 
 - Must work without stored passwords
-- Must keep the images private, because they contain the model
+- Must also work with private images, because a real product would not publish its model
 - Must be simple to set up
 
 ## Considered Options
