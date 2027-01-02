@@ -1,0 +1,30 @@
+@startuml c4-component-classifier
+!include <C4/C4_Component>
+
+title Components: Classifier (C4 level 3)
+
+ContainerDb(iothub, "Device gateway", "Azure IoT Hub", "Knows all devices, their device model and whether predictive maintenance is enabled")
+ContainerDb(storage, "Measurement storage", "Azure Blob Storage", "Stores the raw measurements as JSON files")
+ContainerDb(logs, "Log", "Azure Monitor Logs", "Stores results and errors of all classifier runs")
+
+Container_Boundary(classifier, "Classifier") {
+  Component(job, "Job", "Python", "Entry point. Runs steps 2 to 5 for every selected device and stops")
+  Component(selector, "Device selector", "Python, Azure SDK", "Returns the ids of all enabled devices of one device model")
+  Component(reader, "Measurement reader", "Python, Azure SDK", "Loads the measurements of one device for the last hours")
+  Component(features, "Feature extraction", "Python", "Computes features")
+  Component(detector, "Anomaly detector", "Python", "Applies the trained model to the features")
+  Component(reporter, "Result reporter", "Python logging", "Writes to log")
+}
+
+Rel_D(job, selector, "1. Gets device ids from")
+Rel_D(job, reader, "2. Loads measurements with")
+Rel_D(job, features, "3. Computes features with")
+Rel_D(job, detector, "4. Detects anomalies with")
+Rel_D(job, reporter, "5. Reports the result with")
+
+Rel_D(selector, iothub, "Queries devices from", "Managed identity")
+Rel_D(reader, storage, "Reads JSON files from", "Managed identity")
+Rel_D(reporter, logs, "Writes to", "Standard output")
+
+SHOW_LEGEND()
+@enduml
